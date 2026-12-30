@@ -109,6 +109,7 @@ class AnalysisTests(unittest.TestCase):
             self.assertEqual(repeat['No']['customers'], 2518)
             self.assertEqual(len(reports), 6)
             self.assertTrue((Path(directory)/'findings.md').is_file())
+            self.assertNotIn(b'\r\n', (Path(directory)/'01_subscription_comparison.csv').read_bytes())
             with (Path(directory)/'cleaned_customer.csv').open(newline='', encoding='utf-8') as stream:
                 self.assertEqual(len(list(csv.DictReader(stream))), 3900)
         self.assertEqual(source.read_bytes(), before)

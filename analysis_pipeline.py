@@ -103,7 +103,7 @@ def write_csv(path, records):
     if not records:
         raise ValueError(f'No rows to export: {path.name}')
     with path.open('w', encoding='utf-8', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
 

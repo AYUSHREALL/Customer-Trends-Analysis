@@ -1,252 +1,106 @@
 # Customer Purchase Trends Analysis
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-025E8C?logo=postgresql&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
+A classroom team project extended in this fork with reproducible data checks, SQL analysis, regression tests, and findings verified against the bundled dataset.
 
-## Project Overview
+**Maintained by Ayush Kumar.** The original classroom README credited **Madhav**; that attribution is retained here. The original notebook, PostgreSQL query file, and Power BI report remain available alongside the extensions.
 
-This project analyzes customer shopping behavior from a retail transaction dataset to identify buying patterns, customer segments, product preferences, and revenue drivers.
+## Business questions
 
-It was built to turn raw customer purchase records into decision-ready analysis using Python for preparation, SQL for business questions, and Power BI for executive-style reporting.
+- How do subscribed and nonsubscribed customers compare on recorded purchase value?
+- How many frequent buyers are not subscribed, and could they be an audience for a subscription experiment?
+- Which products rank highest within each category?
+- How does revenue vary by purchase history, payment method, and gender in this sample?
 
-The project is useful for analysts, students, and business stakeholders who want to understand how customer behavior changes across gender, product category, shipping method, subscription status, and purchase history.
+The outputs support descriptive analysis and hypotheses for further testing. They do not establish causal business impact.
 
-Expected outcomes include cleaner data, reusable SQL analysis, a dashboard-ready summary of key metrics, and practical recommendations for retention and revenue growth.
+## Quick start: no external dependencies
 
----
-
-## Features
-
-- Loads a customer shopping dataset into pandas for analysis.
-- Reviews dataset structure with `head`, `info`, `describe`, and null checks.
-- Cleans missing values in the review rating field using category-level medians.
-- Standardizes column names into snake_case for easier analysis.
-- Creates derived fields such as `age_group` and `purchase_frequency_days`.
-- Removes the redundant `promo_code_used` field after validation against `discount_applied`.
-- Demonstrates loading the cleaned dataframe into PostgreSQL, MySQL, and SQL Server.
-- Runs SQL business queries for revenue, discounts, shipping, subscriptions, segmentation, and product performance.
-- Provides a Power BI dashboard and presentation artifacts for business storytelling.
-
----
-
-## Tech Stack
-
-| Category | Tools |
-|---|---|
-| Programming Languages | Python, SQL |
-| Libraries | pandas, SQLAlchemy, psycopg2-binary, pymysql, pyodbc |
-| Data Analysis | Jupyter Notebook, data cleaning, feature engineering, exploratory analysis |
-| Visualization | Power BI |
-| Database | PostgreSQL, MySQL, SQL Server |
-| Tools | Git, GitHub, Jupyter Notebook, Power BI Desktop |
-
----
-
-## Repository Structure
-
-```text
-.
-├── .gitignore - Standard ignore rules for notebooks, virtual environments, and local OS files.
-├── .vscode/settings.json - Workspace interpreter settings for the verified Python 3.12 environment.
-├── Customer_Trends_Analysis.ipynb - Main notebook for loading, cleaning, feature engineering, and database export examples.
-├── LICENSE - MIT license for reuse of the project.
-├── customer_trends_sql_queries.sql - SQL business-analysis queries for revenue, segmentation, shipping, and product insights.
-├── customer_shopping_behavior.csv - Source dataset with 3,900 purchase records and 18 columns.
-├── customer_trends_dashboard.pbix - Power BI report used for dashboard-style analysis and visualization.
-├── Customer Shopping Behavior Analysis.pdf - Exported analysis document for sharing results in PDF form.
-├── Customer-Shopping-Behavior-Analysis.pptx - Presentation deck summarizing the analysis and recommendations.
-├── requirements.txt - Python dependencies needed to run the notebook and supporting analysis workflow.
-└── README.md - Project documentation and setup guide.
-```
-
----
-
-## Dataset
-
-The repository uses a customer shopping behavior dataset with 3,900 purchase records and 18 columns.
-
-| Column | Description |
-|---|---|
-| Customer ID | Unique identifier for each customer record |
-| Age | Customer age |
-| Gender | Customer gender |
-| Item Purchased | Product purchased |
-| Category | Product category |
-| Purchase Amount (USD) | Transaction value in USD |
-| Location | Customer location |
-| Size | Product size |
-| Color | Product color |
-| Season | Purchase season |
-| Review Rating | Customer review score |
-| Subscription Status | Whether the customer is subscribed |
-| Shipping Type | Shipping method used |
-| Discount Applied | Whether a discount was used |
-| Promo Code Used | Whether a promo code was used |
-| Previous Purchases | Number of prior purchases |
-| Payment Method | Payment channel |
-| Frequency of Purchases | Purchase cadence text value |
-
-Purpose: to support customer behavior analysis, revenue comparison, product analysis, and customer segmentation.
-
----
-
-## Methodology
-
-```text
-Data Collection
-↓
-Data Cleaning
-↓
-EDA
-↓
-SQL Analysis
-↓
-Visualization
-↓
-Business Insights
-```
-
-The workflow starts with the CSV dataset, cleans and reshapes it in Python, validates the transformed data with SQL, and then packages the findings into Power BI and presentation deliverables.
-
----
-
-## SQL Analysis
-
-The SQL script focuses on business questions such as:
-
-- revenue split by gender,
-- high-spending customers who used discounts,
-- top-rated products,
-- purchase amount comparison by shipping type,
-- subscriber versus non-subscriber revenue and spend,
-- discount adoption by product,
-- customer segmentation by previous purchases,
-- top products within each category,
-- repeat buyer subscription behavior,
-- revenue contribution by age group.
-
-The queries use grouping, aggregation, subqueries, CTEs, and window functions to answer these business questions.
-
----
-
-## Python Analysis
-
-The notebook performs the following steps:
-
-- loads the CSV into pandas,
-- previews the dataset with `head`, `info`, and `describe`,
-- checks missing values,
-- imputes `Review Rating` with the median rating of each category,
-- standardizes column names,
-- creates an `age_group` feature using quantiles,
-- maps frequency labels to `purchase_frequency_days`,
-- validates `discount_applied` against `promo_code_used`,
-- drops the redundant promo code column,
-- demonstrates exporting the cleaned dataframe into PostgreSQL, MySQL, and SQL Server.
-
-The notebook is primarily a preparation and database-loading workflow. The business-facing visualization layer is handled in Power BI and the presentation exports.
-
----
-
-## Power BI Dashboard
-
-The repository includes a Power BI report file that supports dashboard-style analysis around:
-
-- revenue by gender,
-- customers using discounts while spending above average,
-- top-rated products,
-- shipping preferences and average spend,
-- subscription impact,
-- customer segmentation,
-- strategic recommendations for retention and growth.
-
-The report is designed to be filtered by the same analysis dimensions used across the dataset, including gender, category, shipping type, subscription status, age group, season, location, and payment method.
-
-Business value: the dashboard helps identify high-value customer segments, product opportunities, shipping behavior, and loyalty patterns that can guide marketing and retention strategy.
-
----
-
-## Key Insights
-
-- Female customers generate slightly higher total revenue than male customers.
-- Customers who use discounts can still spend above the average purchase amount.
-- Express shipping customers spend more per transaction than standard shipping customers.
-- Subscribed customers contribute a meaningful share of revenue and show stronger loyalty behavior.
-- New customers form the largest segment, making early retention important.
-- Top-rated products include items such as Blouse, Dress, and Shirt.
-
----
-
-## Business Recommendations
-
-- Strengthen subscription offers for high-value customers who already show strong spend behavior.
-- Build loyalty programs that move new customers into returning and loyal segments.
-- Use targeted campaigns for female buyers and express-shipping shoppers where revenue signals are stronger.
-- Feature top-rated products in promotions to support conversion and satisfaction.
-- Treat discount-heavy high spenders as a premium audience for exclusive offers instead of generic promotions.
-- Focus retention efforts on first-time buyers because they make up the largest segment.
-
----
-
-## Installation
+Requires Python 3.10+ with SQLite window-function support (SQLite 3.25+, included in standard modern Python builds).
 
 ```bash
-git clone <your-repository-url>
-cd customer-trends-data-analysis-SQL-Python-PowerBI
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/AYUSHREALL/Customer-Trends-Analysis.git
+cd Customer-Trends-Analysis
+python analysis_pipeline.py
+python -m unittest discover -s tests -v
 ```
 
-If you plan to use Power BI, install Power BI Desktop on a Windows environment or open the PBIX file in a compatible setup.
+Results are written to `outputs/verified_analysis/`. The cleaned analysis subset is generated locally; small report exports and findings are committed for review.
 
-Set the database environment variables before running the notebook cells that load data into PostgreSQL, MySQL, or SQL Server.
+For another CSV with the same required fields:
 
----
+```bash
+python analysis_pipeline.py --input path/to/input.csv --output path/to/results
+```
 
-## How to Run
+The pipeline does not modify the source file or connect to an external database. SQL execution in this portable workflow uses a fresh in-memory SQLite database.
 
-1. Open `Customer_Trends_Analysis.ipynb` in Jupyter Notebook or VS Code.
-2. Set the database environment variables used by the notebook export cells.
-3. Run the notebook top to bottom to load the dataset, clean it, and prepare the derived columns.
-4. Execute the SQL queries in `customer_trends_sql_queries.sql` against the `customer` table in your database.
-5. Open `customer_trends_dashboard.pbix` in Power BI Desktop and refresh the data model if needed.
-6. Review the presentation files for a concise business summary of the findings.
+## Additions in this fork
 
----
+- A command-line workflow that cleans the data, executes six SQL analyses, and exports CSV/JSON/Markdown results.
+- Checks for required columns, unique positive customer IDs, finite positive purchase amounts, nonnegative integer purchase history, valid categorical fields, and review-rating bounds.
+- Category-median imputation with a global-median fallback and explicit tracking of imputed and unresolved ratings. If all ratings are absent, missing values stay missing.
+- CTEs, window functions, conditional aggregation, and deterministic product ranking for tied purchase counts. The original queries also demonstrate subqueries.
+- Corrected findings, including subscription comparisons and explicit prior-purchase segment definitions.
+- Thirteen automated tests covering input rejection, imputation edge cases, ranking ties, numerical findings, and source-file preservation.
+- GitHub Actions to run tests and check reproducibility of committed results.
 
-## Output
+## Dataset and limitations
 
-The project produces:
+The bundled classroom dataset, `customer_shopping_behavior.csv`, contains **3,900 rows and 18 original columns**. The current repository does not establish its original collection or sampling methodology. Do not describe it as a live business engagement or data collected by the project authors.
 
-- a cleaned analysis-ready dataframe,
-- a SQL table named `customer` in the chosen database,
-- query result sets for business analysis,
-- a Power BI dashboard/report,
-- presentation and PDF exports for sharing insights.
+Each customer ID appears once. Fields include purchase amount, category, subscription status, payment method, and prior-purchase count, but there are **no transaction dates or payment authorization/settlement events**. This dataset cannot establish longitudinal retention cohorts, payment success/failure rates, or payment reconciliation.
 
----
+The portable workflow keeps ten fields needed for its analysis and adds an imputation flag. The original notebook retains a broader transformation workflow, including age groups and purchase-frequency mappings.
 
-## Future Improvements
+## Verified findings
 
-- Add automated data validation checks before loading into the database.
-- Parameterize database credentials through environment variables.
-- Extend the notebook with more visual EDA plots.
-- Build a reproducible refresh pipeline for the Power BI dataset.
-- Add predictive modeling for churn, spend, or repeat-purchase propensity.
-- Expand segmentation with clustering or cohort analysis.
+| Measure | Result |
+| --- | ---: |
+| Rows / original columns | 3,900 / 18 |
+| Missing review ratings before / after cleaning | 37 / 0 |
+| Subscribed / nonsubscribed customers | 1,053 / 2,847 |
+| Average purchase, subscribed | USD 59.49 |
+| Average purchase, nonsubscribed | USD 59.87 |
+| Nonsubscribed customers with more than five prior purchases | 2,518 |
+| Revenue from male-customer records | USD 157,890 |
+| Revenue from female-customer records | USD 75,191 |
 
----
+**Interpretation:** Frequent buyers without a subscription form a segment worth investigating for a targeted conversion experiment. This is a hypothesis, not demonstrated conversion lift. The sample does not show higher average purchase value among subscribers.
 
----
+The earlier README incorrectly described female customers as generating more total revenue and new customers as the largest segment. Under the original SQL definitions, there are 83 records with one prior purchase, 701 with two to ten, and 3,116 with more than ten. The new analysis uses explicit history ranges instead of assuming these labels establish loyalty or retention.
 
-## License
+See [generated findings](outputs/verified_analysis/findings.md) and [quality summary](outputs/verified_analysis/quality_summary.json). The test suite checks these numerical results against the bundled data.
 
-MIT License. See [LICENSE](LICENSE).
+## SQL reports
 
----
+| File | Question / technique |
+| --- | --- |
+| `sql/01_subscription_comparison.sql` | Purchase values and revenue shares; CTE and window totals |
+| `sql/02_repeat_buyer_opportunity.sql` | Frequent-buyer segments; conditional aggregation |
+| `sql/03_top_products_by_category.sql` | Top three per category; ROW_NUMBER with deterministic ties |
+| `sql/04_purchase_history_segments.sql` | Prior-purchase ranges; CASE and aggregation |
+| `sql/05_payment_method_mix.sql` | Recorded method mix; no processing-outcome claims |
+| `sql/06_revenue_by_gender.sql` | Revenue and purchase-value comparison |
 
-## Author
+`customer_trends_sql_queries.sql` preserves the original PostgreSQL queries, including a CTE, ROW_NUMBER ranking, and above-average-purchase subqueries.
 
-Name: Madhav
+## Original notebook and Power BI workflow
+
+Install the original notebook dependencies with `python -m pip install -r requirements.txt`, then open `Customer_Trends_Analysis.ipynb`. Database export cells use environment variables and skip exports when the corresponding password is absent. SQL Server export also requires a separately installed ODBC driver.
+
+The included `customer_trends_dashboard.pbix` is retained from the classroom project and needs Power BI Desktop or another compatible Power BI environment. The new portable exports do not automatically refresh that existing PBIX file.
+
+## Files
+
+- `analysis_pipeline.py`: reproducible standard-library analysis.
+- `sql/`: six report queries.
+- `tests/test_analysis_pipeline.py`: thirteen cleaning and SQL tests.
+- `outputs/verified_analysis/`: small report tables, audit, and findings.
+- `.github/workflows/analytics.yml`: tests and reproducibility checks.
+- `Customer_Trends_Analysis.ipynb`: original preparation/export notebook.
+- `customer_trends_sql_queries.sql`: original PostgreSQL query file.
+- `customer_trends_dashboard.pbix`: original Power BI artifact.
+- `customer_shopping_behavior.csv`: bundled classroom dataset.
+- `requirements.txt`: original notebook dependencies.
+
+No measured runtime-reduction percentage, revenue uplift, or production usage is claimed.

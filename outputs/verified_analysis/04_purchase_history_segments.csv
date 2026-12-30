@@ -1,0 +1,4 @@
+history_segment,customers,average_purchase,revenue
+0-1 prior purchases,83,58.47,4853.0
+11+ prior purchases,3116,59.54,185517.0
+2-10 prior purchases,701,60.93,42711.0

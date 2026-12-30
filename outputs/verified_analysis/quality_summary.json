@@ -1,0 +1,10 @@
+{
+  "rows": 3900,
+  "original_columns": 18,
+  "unique_customer_ids": 3900,
+  "missing_review_ratings_before": 37,
+  "imputed_review_ratings": 37,
+  "missing_review_ratings_after": 0,
+  "date_columns_present": [],
+  "scope": "Classroom customer-purchase observations; not production payment processing data"
+}
